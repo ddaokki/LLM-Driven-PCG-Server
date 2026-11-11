@@ -22,6 +22,7 @@ const SECTIONS = [
   ["geometry.test.js", "단위 테스트 — 기하 유틸 (lib/geometry.js)"],
   ["themes.test.js", "단위 테스트 — 테마 프로필/보정 리포트 (lib/themes.js, lib/report.js)"],
   ["interpreter.test.js", "기능 테스트 — 규칙 기반 dialogue 해석기 (RULE-xx)"],
+  ["interpreterCoverage.test.js", "커버리지 테스트 — 해석기 발화 코퍼스 266건 정확도 하한 (COV-01~07, docs/INTERPRETER-COVERAGE-2026-11-11.md)"],
   ["llmClient.test.js", "기능 테스트 — LLM 클라이언트/폴백 (LLM-xx, 명세 '후속 테스트: 호출 실패·시간 초과 시 기본 Zone')"],
   ["unrealMock.test.js", "계약 테스트 — 언리얼 ApplyZoneJsonString 목 파서 (명세 BE-T10, UE-MOCK-xx)"],
   ["api.test.js", "통합/비기능 테스트 — HTTP 엔드포인트, Redis 장애 허용 (명세 4.2 BE-T06~T09, T11 + 신규 T13~T17)"],
