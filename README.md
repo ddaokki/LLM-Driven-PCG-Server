@@ -117,7 +117,7 @@ Content-Type: application/json
 - 선택 필드 `branch_paths`(분기/지름길) 추가. 언리얼은 이 배열의 원소 하나만 잘못돼도(객체 아님, 점 2개 미만, 좌표가 숫자가 아니거나 [0,1] 밖) **존 전체를 거부**한다. 그래서 validator가 분기를 보정하고, 고칠 수 없는 분기는 버린다(`?debug=1` 리포트에 이유). 언리얼 자체 샘플(`LoadSampleZoneJson`, `test/fixtures/unreal_sample_1118.json`)은 보정 0건으로 그대로 통과한다.
 - `danger` 구역이 언리얼에서 피해 판정·바닥 표시까지 동작. validator는 `danger`를 그대로 유지하고 경로 근접·겹침 규칙을 combat과 같이 적용한다.
 - `path_width`가 언리얼 길 폭(스케일)에 실제로 반영된다.
-- 분기/danger를 대화에서 만들어 내는 일은 LLM 파트 몫으로 두고, 규칙 해석기(대체 경로)는 만들지 않는다.
+- vLLM 응답 스키마(`llmClient.js` `ZONE_SCHEMA`)에 `branch_paths`(최대 2개)와 `danger` 구역을 선택 항목으로 넣어, LLM이 대화에서 분기와 위험 구역을 낼 수 있다. 규칙 해석기(대체 경로)는 이 둘을 만들지 않는다.
 
 ### 언리얼에서 붙여보기
 
