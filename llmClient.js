@@ -19,7 +19,8 @@ const POINT = {
   additionalProperties: false,
 };
 
-// LLM 레포 app.py SCHEMA와 동일 (combat_count를 areas보다 앞에 두어 전투 수를 먼저 정하게 하는 트릭 포함)
+// LLM 레포 app.py SCHEMA 기반 (combat_count를 areas보다 앞에 두어 전투 수를 먼저 정하게 하는 트릭 포함).
+// 언리얼이 처리하는 branch_paths와 danger 구역을 LLM도 낼 수 있게 추가했다(둘 다 선택).
 const ZONE_SCHEMA = {
   type: "object",
   properties: {
@@ -40,13 +41,28 @@ const ZONE_SCHEMA = {
       required: ["path_type", "path_width", "normalized_points"],
       additionalProperties: false,
     },
+    // 분기·지름길(선택). 언리얼 11/18 계약과 같은 형식이며, 고칠 수 없는 분기는 validator가 버린다.
+    branch_paths: {
+      type: "array",
+      maxItems: 2,
+      items: {
+        type: "object",
+        properties: {
+          path_type: { type: "string", enum: ["branch", "shortcut"] },
+          path_width: { type: "number" },
+          normalized_points: { type: "array", items: POINT, minItems: 2, maxItems: 10 },
+        },
+        required: ["path_type", "path_width", "normalized_points"],
+        additionalProperties: false,
+      },
+    },
     combat_count: { type: "integer" },
     areas: {
       type: "array",
       items: {
         type: "object",
         properties: {
-          area_type: { type: "string", enum: ["spawn", "combat", "goal"] },
+          area_type: { type: "string", enum: ["spawn", "combat", "goal", "danger"] },
           normalized_center: POINT,
           normalized_radius: { type: "number" },
           detail_density: { type: "number" },
@@ -71,6 +87,8 @@ const SYSTEM_PROMPT = `너는 플레이어와 NPC의 대화를 읽고, 다음 �
 - combat_count에 대화에서 요청된 전투 횟수를 먼저 적는다. "3회", "세 번", "전투 3개"는 모두 3. 언급이 없으면 1, "전투 없이"면 0.
 - areas에는 spawn 1개, goal 1개, combat은 정확히 combat_count개. combat 원의 가장자리는 길에서 0.12 이상 떨어지지 않게 한다.
 - 전투끼리는 겹치지 않게 떨어뜨린다.
+- 위험 지대(늪, 독안개, 함정 등)가 요청되면 area_type "danger" 구역을 추가한다. danger는 combat_count에 포함하지 않으며, 길 근처에 두되 다른 구역과 겹치지 않게 한다.
+- 갈림길이나 지름길이 요청될 때만 branch_paths를 넣는다(최대 2개). branch는 main_path 위의 한 점에서 갈라져 나가는 길, shortcut은 main_path 위의 두 점을 잇는 지름길이다. 요청이 없으면 branch_paths를 넣지 않는다.
 - density와 detail_density는 0.0~1.0, normalized_radius는 0.03~0.15, path_width는 200~1500(cm).
 
 [대화 해석]
