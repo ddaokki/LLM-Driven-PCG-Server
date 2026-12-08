@@ -158,6 +158,7 @@ function interpretDialogue(dialogue) {
     keywords: [],
   };
   const themeScore = {};
+  const playerThemeScore = {}; // player 발화에서 나온 테마만 따로 모은다(아래 테마 결정에서 우선)
   const densityAdj = { tree: 0, rock: 0, grass: 0 };
   let combat = null;
 
@@ -174,7 +175,9 @@ function interpretDialogue(dialogue) {
         const start = hit.index, end = start + hit[0].length;
         const negated = THEME_NEG_AFTER.test(text.slice(end, end + 10)) || THEME_NEG_BEFORE.test(text.slice(Math.max(0, start - 16), start));
         // 부정이면 감점(음수). 양수 점수가 없는 테마는 선택되지 않는다. 동점 처리: 나중 발화(idx) > 발화 안 뒤쪽 위치
-        themeScore[theme] = (themeScore[theme] || 0) + (negated ? -w * rule.w : w * rule.w + idx * 0.01 + (0.005 * end) / Math.max(1, text.length));
+        const sc = negated ? -w * rule.w : w * rule.w + idx * 0.01 + (0.005 * end) / Math.max(1, text.length);
+        themeScore[theme] = (themeScore[theme] || 0) + sc;
+        if (m.speaker === "player") playerThemeScore[theme] = (playerThemeScore[theme] || 0) + sc;
         intent.keywords.push(negated ? `!${rule.label}` : rule.label);
       }
     }
@@ -199,7 +202,11 @@ function interpretDialogue(dialogue) {
     if (c !== null && (m.speaker === "player" || combat === null)) combat = c;
   });
 
-  const bestTheme = Object.entries(themeScore).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1])[0];
+  // player가 테마를 말했으면 그 안에서 고른다. NPC가 질문에서 같은 테마 키워드를 여러 번 써도("모래바람 부는 사막?")
+  // player 답("아니 숲으로")을 덮지 않게 한다. 가중치 2배만으로는 NPC 키워드가 3개 이상이면 뒤집혔다.
+  // player가 테마를 말하지 않았으면("좋아, 거기로") NPC 발화까지 포함한 점수로 고른다.
+  const pick = (scores) => Object.entries(scores).filter(([, s]) => s > 0).sort((a, b) => b[1] - a[1])[0];
+  const bestTheme = pick(playerThemeScore) || pick(themeScore);
   if (bestTheme) intent.theme = bestTheme[0];
   if (combat !== null) intent.combatCount = combat;
 

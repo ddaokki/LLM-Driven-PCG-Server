@@ -52,6 +52,14 @@ test("RULE-07 npc 질문의 키워드는 player 답변보다 약하게 반영", 
   assert.equal(it.theme, "forest");
 });
 
+test("RULE-07b npc가 같은 테마 키워드를 여러 번 써도 player 답의 테마가 우선", () => {
+  // 가중치 2배만으로는 npc 키워드 2개(사막·모래)와 동점, 3개(설원·눈·얼음)면 npc 테마로 뒤집혔다
+  assert.equal(interpretDialogue(dlg("모래바람 부는 사막으로 갈까?", "아니 숲으로 가자")).theme, "forest");
+  assert.equal(interpretDialogue(dlg("눈 덮인 설원, 얼음 동굴도 있어. 어때?", "난 초원이 좋아")).theme, "grassland");
+  // player가 테마를 말하지 않으면 npc가 제안한 테마를 따른다
+  assert.equal(interpretDialogue(dlg("설원은 어때?", "좋아, 거기로")).theme, "snow");
+});
+
 test("RULE-08 hashDialogue 결정적, 내용 다르면 다름", () => {
   const a = hashDialogue(dlg("a", "b"));
   assert.equal(a, hashDialogue(dlg("a", "b")));
