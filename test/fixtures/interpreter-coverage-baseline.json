@@ -1,0 +1,328 @@
+{
+  "commit": "0c3deb0",
+  "stamp": "2026-11-11 16:15 (로컬)",
+  "summary": {
+    "total": 266,
+    "scored": 250,
+    "ambiguous": 16,
+    "fields": {
+      "theme": {
+        "n": 247,
+        "correct": 216,
+        "acc": 87.4
+      },
+      "combatCount": {
+        "n": 248,
+        "correct": 216,
+        "acc": 87.1
+      },
+      "pathShape": {
+        "n": 12,
+        "correct": 12,
+        "acc": 100
+      },
+      "pathWidth": {
+        "n": 11,
+        "correct": 11,
+        "acc": 100
+      },
+      "intensity": {
+        "n": 20,
+        "correct": 14,
+        "acc": 70
+      },
+      "areaSize": {
+        "n": 7,
+        "correct": 7,
+        "acc": 100
+      }
+    },
+    "all": {
+      "n": 250,
+      "correct": 182,
+      "acc": 72.8
+    },
+    "byCategory": {
+      "direct": {
+        "n": 70,
+        "theme": {
+          "n": 70,
+          "correct": 57,
+          "acc": 81.4
+        },
+        "combatCount": {
+          "n": 70,
+          "correct": 64,
+          "acc": 91.4
+        },
+        "all": {
+          "n": 70,
+          "correct": 52,
+          "acc": 74.3
+        }
+      },
+      "numeral": {
+        "n": 29,
+        "theme": {
+          "n": 29,
+          "correct": 29,
+          "acc": 100
+        },
+        "combatCount": {
+          "n": 29,
+          "correct": 26,
+          "acc": 89.7
+        },
+        "all": {
+          "n": 29,
+          "correct": 26,
+          "acc": 89.7
+        }
+      },
+      "negation": {
+        "n": 22,
+        "theme": {
+          "n": 22,
+          "correct": 22,
+          "acc": 100
+        },
+        "combatCount": {
+          "n": 22,
+          "correct": 7,
+          "acc": 31.8
+        },
+        "all": {
+          "n": 22,
+          "correct": 7,
+          "acc": 31.8
+        }
+      },
+      "english": {
+        "n": 25,
+        "theme": {
+          "n": 25,
+          "correct": 24,
+          "acc": 96
+        },
+        "combatCount": {
+          "n": 25,
+          "correct": 22,
+          "acc": 88
+        },
+        "all": {
+          "n": 25,
+          "correct": 19,
+          "acc": 76
+        }
+      },
+      "typo-spacing": {
+        "n": 18,
+        "theme": {
+          "n": 18,
+          "correct": 17,
+          "acc": 94.4
+        },
+        "combatCount": {
+          "n": 18,
+          "correct": 17,
+          "acc": 94.4
+        },
+        "all": {
+          "n": 18,
+          "correct": 16,
+          "acc": 88.9
+        }
+      },
+      "metaphor": {
+        "n": 16,
+        "theme": {
+          "n": 16,
+          "correct": 6,
+          "acc": 37.5
+        },
+        "combatCount": {
+          "n": 16,
+          "correct": 16,
+          "acc": 100
+        },
+        "all": {
+          "n": 16,
+          "correct": 6,
+          "acc": 37.5
+        }
+      },
+      "compound": {
+        "n": 13,
+        "theme": {
+          "n": 13,
+          "correct": 7,
+          "acc": 53.8
+        },
+        "combatCount": {
+          "n": 13,
+          "correct": 13,
+          "acc": 100
+        },
+        "all": {
+          "n": 13,
+          "correct": 7,
+          "acc": 53.8
+        }
+      },
+      "chatter": {
+        "n": 24,
+        "theme": {
+          "n": 24,
+          "correct": 24,
+          "acc": 100
+        },
+        "combatCount": {
+          "n": 24,
+          "correct": 24,
+          "acc": 100
+        },
+        "all": {
+          "n": 24,
+          "correct": 24,
+          "acc": 100
+        }
+      },
+      "npc-context": {
+        "n": 12,
+        "theme": {
+          "n": 12,
+          "correct": 12,
+          "acc": 100
+        },
+        "combatCount": {
+          "n": 12,
+          "correct": 8,
+          "acc": 66.7
+        },
+        "all": {
+          "n": 12,
+          "correct": 8,
+          "acc": 66.7
+        }
+      },
+      "fields": {
+        "n": 21,
+        "theme": {
+          "n": 18,
+          "correct": 18,
+          "acc": 100
+        },
+        "combatCount": {
+          "n": 19,
+          "correct": 19,
+          "acc": 100
+        },
+        "all": {
+          "n": 21,
+          "correct": 17,
+          "acc": 81
+        }
+      }
+    },
+    "confusion": {
+      "theme": {
+        "forest": {
+          "forest": 93
+        },
+        "grassland": {
+          "grassland": 38,
+          "forest": 8
+        },
+        "desert": {
+          "desert": 43,
+          "forest": 11,
+          "grassland": 1
+        },
+        "snow": {
+          "snow": 42,
+          "forest": 11
+        }
+      },
+      "combatCount": {
+        "0": {
+          "0": 26,
+          "1": 23
+        },
+        "1": {
+          "1": 85
+        },
+        "2": {
+          "1": 7,
+          "2": 59
+        },
+        "3": {
+          "1": 2,
+          "3": 44
+        },
+        "4": {
+          "4": 1
+        },
+        "5": {
+          "5": 1
+        }
+      }
+    },
+    "wrongByType": {
+      "direct": 18,
+      "kor-numeral": 11,
+      "unit-무리": 2,
+      "negation": 20,
+      "synonym-괴물": 1,
+      "synonym-풀밭": 1,
+      "synonym-벌판": 1,
+      "digit": 6,
+      "synonym-초지": 1,
+      "synonym-평야": 1,
+      "synonym-사구": 1,
+      "synonym-선인장": 1,
+      "synonym-오아시스": 1,
+      "synonym-황무지": 1,
+      "digit-zero": 1,
+      "synonym-폭설": 1,
+      "synonym-설경": 1,
+      "synonym-눈사태": 1,
+      "synonym-툰드라": 1,
+      "polite": 1,
+      "synonym-얼어붙": 1,
+      "numeral": 3,
+      "zero-word": 2,
+      "kor-numeral-bare": 1,
+      "particle": 1,
+      "colloquial": 1,
+      "numeral-trap": 2,
+      "english": 10,
+      "eng-numeral": 3,
+      "twice": 1,
+      "couple": 1,
+      "synonym-savanna": 1,
+      "combat-unspecified": 2,
+      "typo-spacing": 2,
+      "typo": 1,
+      "punct": 1,
+      "metaphor": 10,
+      "weak-keyword": 2,
+      "hard": 3,
+      "eye-homonym": 1,
+      "negation-implicit": 1,
+      "compound": 6,
+      "destination": 1,
+      "contrast": 4,
+      "choice": 1,
+      "npc-context": 4,
+      "cross-message-numeral": 3,
+      "cross-message-negation": 1,
+      "multi-turn": 1,
+      "fields": 4,
+      "intensity-only": 2,
+      "synonym-어렵": 1,
+      "synonym-쉽게": 1,
+      "synonym-어려운": 1,
+      "synonym-험난": 1
+    }
+  }
+}
