@@ -45,7 +45,8 @@ const s1 = page(`
   <div class="gap"></div>
   <div class="panel soft"><h4>장애가 나도 항상 유효한 Zone <span class="tag">설계</span></h4><ul>
     <li>LLM 실패·<b>30초</b> 초과 → 규칙 기반 해석기로 대체</li>
-    <li>Redis 연결이 끊겨도 생성 · <code>?debug=1</code>로 보정 내역 확인</li></ul></div>
+    <li>Redis 연결이 끊겨도 생성 · <code>?debug=1</code>로 보정 내역 확인</li>
+    <li>백엔드 처리 시간 p95 <b>1ms 미만</b> → 응답 시간은 대부분 LLM 생성 시간</li></ul></div>
 </div>`, `
 .steps { display:flex; align-items:stretch; }
 .card { flex:1; border:2px solid var(--line); background:var(--card); border-radius:20px; padding:18px 26px; display:flex; flex-direction:column; gap:6px; }
@@ -132,7 +133,8 @@ const s4 = page(`
     <div class="box soft"><h4>검증 결과</h4><ul>
       <li>자동 테스트 <b>117건 전체 통과</b></li>
       <li>무작위 입력 2,000건: 모든 응답이 규칙과 Unreal 파서 통과</li>
-      <li>손상 입력 18,000건: 48건만 0.02 이하 겹침 잔존</li></ul></div>
+      <li>손상 입력 18,000건: 48건만 0.02 이하 겹침 잔존</li>
+      <li>처리 시간: 보정 p95 <b>0.18ms</b> · 요청 전체 p95 <b>0.96ms</b>(규칙 기반 경로)</li></ul></div>
   </div>
 </div>
 <div class="legend"><span style="color:${COLORS.spawn}">● spawn</span><span style="color:${COLORS.combat}">● combat</span><span style="color:${COLORS.goal}">● goal</span><span>— 주 경로</span><span>┅ 맵 경계</span></div>`, `
