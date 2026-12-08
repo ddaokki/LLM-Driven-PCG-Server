@@ -1,0 +1,35 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+:root { --blue:#1f4fd6; --soft:#eef3fb; --ink:#1b2440; --muted:#5d6a86; --line:#d6deee; --green:#1f8a4c; --red:#d4453b; --amber:#c28a00; --card:#f8fafd; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { width:1760px; height:560px; background:#fff; font-family:"Noto Sans KR","Malgun Gothic",sans-serif; color:var(--ink); }
+.wrap { width:1760px; height:560px; padding:10px 20px; display:flex; flex-direction:column; gap:16px; }
+.sub { font-size:25px; color:var(--muted); font-weight:500; border-bottom:2px solid var(--line); padding-bottom:12px; }
+b { font-weight:800; }
+.tag { font-size:18px; font-weight:700; color:#fff; background:var(--blue); border-radius:9px; padding:3px 11px; margin-left:10px; vertical-align:middle; }
+.tag.g { background:var(--green); } .tag.a { background:var(--amber); }
+ul { list-style:none; } li { position:relative; padding-left:26px; line-height:1.38; }
+li::before { content:"•"; position:absolute; left:6px; color:var(--blue); font-weight:800; }
+code { font-family:Consolas,monospace; font-size:0.92em; background:#e8eefb; border-radius:6px; padding:0 6px; }
+
+.cols { display:flex; gap:24px; flex:1; }
+.col { flex:1; border:2px solid var(--line); border-radius:20px; padding:18px 26px; background:var(--card); }
+.col:last-child { background:var(--soft); }
+.col h4 { font-size:27px; font-weight:800; margin-bottom:10px; } .col li { font-size:21.5px; margin-bottom:7px; }
+.band { font-size:22px; background:#f3f6fb; border-left:6px solid var(--blue); border-radius:10px; padding:10px 18px; }</style></head><body><div class="wrap">
+<div class="sub">대화에서 테마·밀도·길 모양·전투 수·강도를 뽑아 Zone 후보를 만든다 — LLM이 기본, 규칙 기반 해석기가 대체 경로</div>
+<div class="cols">
+  <div class="col"><h4>① vLLM 해석 <span class="tag">기본 경로</span></h4><ul>
+    <li><b>JSON Schema 강제</b>: theme 4종 · 밀도 3종 · main_path · branch_paths(≤2) · combat_count · areas(spawn/combat/goal/danger)</li>
+    <li><code>combat_count</code>를 areas보다 앞에 두어 <b>전투 수를 먼저 확정</b></li>
+    <li>프롬프트 규칙: player 발화 우선, 이전 배경과 연속성 유지, 넓은 길 ≥900cm · 좁은 길 ≤400cm, 전투 강도 0.3~0.9</li>
+    <li>호출 인자: thinking 끔 · 최대 1,800토큰 · 대기 제한 30초</li></ul></div>
+  <div class="col"><h4>② 규칙 기반 해석기 <span class="tag a">대체 경로</span></h4><ul>
+    <li>테마 키워드(숲·정글 / 초원·들판 / 사막·모래 / 설원·얼음), <b>player 발화 가중치 2배</b></li>
+    <li>표현 → 값: “빽빽” 나무 +0.3 · “바위” 바위 +0.3 · “메마른” 풀 −0.3</li>
+    <li>길: 구불구불 → 점 8개, 곧은 길 → 3개 · 넓은 길 1,000cm, 좁은 길 300cm</li>
+    <li>전투 수: “전투 3번”, “세 번”(전투 단어 근처만) · “전투 없이” → 0 · 최대 6</li>
+    <li>대화 266건 측정: <b>테마 98.8% · 전투 수 100%</b> 일치</li></ul></div>
+</div>
+<div class="band">Redis: 사용자별 <b>이전 배경과 최근 대화</b>를 저장해 다음 요청의 맥락으로 사용 · 규칙 기반 해석기는 같은 대화에 같은 후보(<code>seed</code>로 변형)</div></div></body></html>

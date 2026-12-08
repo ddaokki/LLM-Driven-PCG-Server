@@ -1,0 +1,43 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+:root { --blue:#1f4fd6; --soft:#eef3fb; --ink:#1b2440; --muted:#5d6a86; --line:#d6deee; --green:#1f8a4c; --red:#d4453b; --amber:#c28a00; --card:#f8fafd; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { width:1760px; height:560px; background:#fff; font-family:"Noto Sans KR","Malgun Gothic",sans-serif; color:var(--ink); }
+.wrap { width:1760px; height:560px; padding:10px 20px; display:flex; flex-direction:column; gap:16px; }
+.sub { font-size:25px; color:var(--muted); font-weight:500; border-bottom:2px solid var(--line); padding-bottom:12px; }
+b { font-weight:800; }
+.tag { font-size:18px; font-weight:700; color:#fff; background:var(--blue); border-radius:9px; padding:3px 11px; margin-left:10px; vertical-align:middle; }
+.tag.g { background:var(--green); } .tag.a { background:var(--amber); }
+ul { list-style:none; } li { position:relative; padding-left:26px; line-height:1.38; }
+li::before { content:"•"; position:absolute; left:6px; color:var(--blue); font-weight:800; }
+code { font-family:Consolas,monospace; font-size:0.92em; background:#e8eefb; border-radius:6px; padding:0 6px; }
+
+.steps { display:flex; align-items:stretch; }
+.card { flex:1; border:2px solid var(--line); background:var(--card); border-radius:20px; padding:18px 26px; display:flex; flex-direction:column; gap:6px; }
+.num { width:48px; height:48px; border-radius:50%; background:#dde7fb; color:var(--blue); font-weight:800; font-size:21px; display:flex; align-items:center; justify-content:center; }
+.card h3 { font-size:31px; font-weight:800; } .card .d { font-size:23px; } .card .t { font-size:21px; color:var(--blue); font-weight:700; margin-top:4px; }
+.arrow { width:60px; display:flex; align-items:center; justify-content:center; color:var(--blue); font-size:40px; font-weight:800; }
+.bottom { display:flex; flex:1; } .gap { width:24px; }
+.panel { flex:1; border:2px solid var(--line); border-radius:20px; padding:20px 28px; background:var(--card); }
+.panel.soft { background:var(--soft); } .panel h4 { font-size:26px; font-weight:800; margin-bottom:12px; }
+.panel li { font-size:23px; margin-bottom:8px; }</style></head><body><div class="wrap">
+<div class="sub">대화를 받아 Zone 후보를 만들고, 보정·검증을 거쳐 Unreal이 바로 생성할 수 있는 Zone JSON으로 돌려준다</div>
+<div class="steps">
+  <div class="card"><div class="num">01</div><h3>Dialogue 입력</h3><div class="d">NPC 질문 + 플레이어 답변</div><div class="t">Unreal → Backend</div></div>
+  <div class="arrow">➜</div>
+  <div class="card"><div class="num">02</div><h3>대화 해석</h3><div class="d">vLLM + JSON Schema</div><div class="t">실패 시 규칙 기반 해석기</div></div>
+  <div class="arrow">➜</div>
+  <div class="card"><div class="num">03</div><h3>보정·검증</h3><div class="d">테마·밀도·경로·분기·구역</div><div class="t">결정적 · 멱등</div></div>
+  <div class="arrow">➜</div>
+  <div class="card"><div class="num">04</div><h3>Unreal 생성</h3><div class="d">경로·구역 → PCG 월드</div><div class="t">Backend → Unreal</div></div>
+</div>
+<div class="bottom">
+  <div class="panel"><h4>통합 연동 · 최종 시연 <span class="tag g">완료</span></h4><ul>
+    <li>NPC 대화 → vLLM → <b>백엔드 보정</b> → Unreal 플레이 → 로비 복귀</li>
+    <li>보정을 켠 상태로 시연, 응답은 봉투 없이 <b>Zone JSON 그대로</b></li></ul></div>
+  <div class="gap"></div>
+  <div class="panel soft"><h4>장애가 나도 항상 유효한 Zone <span class="tag">설계</span></h4><ul>
+    <li>LLM 실패·<b>30초</b> 초과 → 규칙 기반 해석기로 대체</li>
+    <li>Redis 연결이 끊겨도 생성 · <code>?debug=1</code>로 보정 내역 확인</li></ul></div>
+</div></div></body></html>

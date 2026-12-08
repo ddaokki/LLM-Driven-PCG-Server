@@ -1,0 +1,274 @@
+{
+  "before": {
+    "theme": "volcano",
+    "base_environment": {
+      "tree_density": 0.95,
+      "rock_density": 0.9,
+      "grass_density": 0.8
+    },
+    "main_path": {
+      "path_type": "main",
+      "path_width": 3000,
+      "normalized_points": [
+        {
+          "x": 0.2,
+          "y": 0.2
+        },
+        {
+          "x": 0.8,
+          "y": 0.8
+        },
+        {
+          "x": 0.8,
+          "y": 0.2
+        },
+        {
+          "x": 0.2,
+          "y": 0.8
+        },
+        {
+          "x": 0.21,
+          "y": 0.81
+        },
+        {
+          "x": 0.4,
+          "y": 1.2
+        }
+      ]
+    },
+    "combat_count": 2,
+    "areas": [
+      {
+        "area_type": "goal",
+        "normalized_center": {
+          "x": 0.5,
+          "y": 0.58
+        },
+        "normalized_radius": 0.12,
+        "detail_density": 0.4
+      },
+      {
+        "area_type": "combat",
+        "normalized_center": {
+          "x": 0.5,
+          "y": 0.45
+        },
+        "normalized_radius": 0.1,
+        "detail_density": 0.9
+      },
+      {
+        "area_type": "combat",
+        "normalized_center": {
+          "x": 0.86,
+          "y": 0.5
+        },
+        "normalized_radius": 0.08,
+        "detail_density": 0.3
+      }
+    ]
+  },
+  "after": {
+    "theme": "forest",
+    "base_environment": {
+      "tree_density": 0.6545,
+      "rock_density": 0.4909,
+      "grass_density": 0.6545
+    },
+    "main_path": {
+      "path_type": "main",
+      "path_width": 1500,
+      "normalized_points": [
+        {
+          "x": 0.2,
+          "y": 0.2
+        },
+        {
+          "x": 0.8,
+          "y": 0.2
+        },
+        {
+          "x": 0.8,
+          "y": 0.8
+        },
+        {
+          "x": 0.2,
+          "y": 0.8
+        },
+        {
+          "x": 0.4,
+          "y": 0.97
+        }
+      ]
+    },
+    "areas": [
+      {
+        "area_type": "spawn",
+        "normalized_center": {
+          "x": 0.2,
+          "y": 0.2
+        },
+        "normalized_radius": 0.05,
+        "detail_density": 0.2
+      },
+      {
+        "area_type": "combat",
+        "normalized_center": {
+          "x": 0.5,
+          "y": 0.419
+        },
+        "normalized_radius": 0.1,
+        "detail_density": 0.3
+      },
+      {
+        "area_type": "combat",
+        "normalized_center": {
+          "x": 0.86,
+          "y": 0.5
+        },
+        "normalized_radius": 0.08,
+        "detail_density": 0.9
+      },
+      {
+        "area_type": "goal",
+        "normalized_center": {
+          "x": 0.4,
+          "y": 0.97
+        },
+        "normalized_radius": 0.12,
+        "detail_density": 0.4
+      }
+    ]
+  },
+  "corrections": 14,
+  "report": {
+    "correction_count": 14,
+    "hard_violations_before": 3,
+    "quality_score": 0.28,
+    "hard_violations": [
+      {
+        "step": "path",
+        "detail": "자기교차 1건"
+      },
+      {
+        "step": "areas",
+        "detail": "spawn 없음"
+      },
+      {
+        "step": "layout",
+        "detail": "경로에서 먼 구역 1개(가장자리 거리 > 0.12)"
+      }
+    ],
+    "corrections": [
+      {
+        "step": "theme",
+        "target": "theme",
+        "before": "volcano",
+        "after": "forest",
+        "reason": "화이트리스트 밖 → 밀도 패턴으로 추정"
+      },
+      {
+        "step": "density",
+        "target": "tree_density",
+        "before": 0.95,
+        "after": 0.8,
+        "reason": "forest 허용 범위 [0.2, 0.8] 클램프"
+      },
+      {
+        "step": "density",
+        "target": "rock_density",
+        "before": 0.9,
+        "after": 0.6,
+        "reason": "forest 허용 범위 [0.1, 0.6] 클램프"
+      },
+      {
+        "step": "density",
+        "target": "tree_density",
+        "before": 0.8,
+        "after": 0.6545,
+        "reason": "밀도 합 2.2 > 1.8 → 비율 유지 스케일(0.8182)"
+      },
+      {
+        "step": "density",
+        "target": "rock_density",
+        "before": 0.6,
+        "after": 0.4909,
+        "reason": "밀도 합 2.2 > 1.8 → 비율 유지 스케일(0.8182)"
+      },
+      {
+        "step": "density",
+        "target": "grass_density",
+        "before": 0.8,
+        "after": 0.6545,
+        "reason": "밀도 합 2.2 > 1.8 → 비율 유지 스케일(0.8182)"
+      },
+      {
+        "step": "path",
+        "target": "path_width",
+        "before": 3000,
+        "after": 1500,
+        "reason": "[100, 1500] 클램프"
+      },
+      {
+        "step": "path",
+        "target": "normalized_points",
+        "before": 1,
+        "after": 0,
+        "reason": "맵 가장자리 여백 0.03 안으로 이동"
+      },
+      {
+        "step": "path",
+        "target": "normalized_points",
+        "before": 6,
+        "after": 5,
+        "reason": "근접(<0.02) 중복점 병합"
+      },
+      {
+        "step": "path",
+        "target": "normalized_points",
+        "before": "crossing",
+        "after": "untangled",
+        "reason": "2-opt 구간 뒤집기 1회로 자기교차 해소"
+      },
+      {
+        "step": "areas",
+        "target": "areas",
+        "before": "no spawn",
+        "after": "spawn added",
+        "reason": "spawn 자동 추가(경로 시작점)"
+      },
+      {
+        "step": "layout",
+        "target": "goal.normalized_center",
+        "before": {
+          "x": 0.5,
+          "y": 0.58
+        },
+        "after": {
+          "x": 0.4,
+          "y": 0.97
+        },
+        "reason": "goal은 경로 끝점에 고정"
+      },
+      {
+        "step": "layout",
+        "target": "combat.normalized_center",
+        "before": "far",
+        "after": "near path",
+        "reason": "경로에서 먼 구역 1회 경로 쪽으로 이동(가장자리 거리 ≤ 0.12)"
+      },
+      {
+        "step": "difficulty",
+        "target": "combat.detail_density",
+        "before": [
+          0.9,
+          0.3
+        ],
+        "after": [
+          0.3,
+          0.9
+        ],
+        "reason": "전투 강도가 진행 방향으로 단조 증가하도록 값 재배열(값 집합은 유지)"
+      }
+    ]
+  }
+}

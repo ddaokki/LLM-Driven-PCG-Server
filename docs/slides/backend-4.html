@@ -1,0 +1,46 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+:root { --blue:#1f4fd6; --soft:#eef3fb; --ink:#1b2440; --muted:#5d6a86; --line:#d6deee; --green:#1f8a4c; --red:#d4453b; --amber:#c28a00; --card:#f8fafd; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { width:1760px; height:560px; background:#fff; font-family:"Noto Sans KR","Malgun Gothic",sans-serif; color:var(--ink); }
+.wrap { width:1760px; height:560px; padding:10px 20px; display:flex; flex-direction:column; gap:16px; }
+.sub { font-size:25px; color:var(--muted); font-weight:500; border-bottom:2px solid var(--line); padding-bottom:12px; }
+b { font-weight:800; }
+.tag { font-size:18px; font-weight:700; color:#fff; background:var(--blue); border-radius:9px; padding:3px 11px; margin-left:10px; vertical-align:middle; }
+.tag.g { background:var(--green); } .tag.a { background:var(--amber); }
+ul { list-style:none; } li { position:relative; padding-left:26px; line-height:1.38; }
+li::before { content:"•"; position:absolute; left:6px; color:var(--blue); font-weight:800; }
+code { font-family:Consolas,monospace; font-size:0.92em; background:#e8eefb; border-radius:6px; padding:0 6px; }
+
+.row { display:flex; align-items:flex-start; gap:6px; }
+.map { display:flex; flex-direction:column; align-items:center; } .mt { font-size:19px; font-weight:700; color:var(--muted); }
+.arrow { align-self:center; color:var(--blue); font-size:40px; font-weight:800; padding:0 4px; }
+.side { flex:1; display:flex; flex-direction:column; gap:10px; margin-left:14px; }
+.box { border:2px solid var(--line); border-radius:16px; padding:10px 20px; background:var(--card); }
+.box.soft { background:var(--soft); } .box h4 { font-size:22px; font-weight:800; margin-bottom:4px; } .box li { font-size:19px; margin-bottom:3px; }
+.legend { display:flex; gap:28px; font-size:18px; font-weight:700; color:var(--muted); margin-top:-6px; padding-left:40px; }</style></head><body><div class="wrap">
+<div class="sub">일부러 망가뜨린 LLM 출력을 넣었을 때 — 보정 14건 후 규칙 위반 0건, 다시 넣으면 보정 0건</div>
+<div class="row">
+  <div class="map"><div class="mt">보정 전: 교차하는 길 · 맵 밖 점 · spawn 없음</div><svg width="360" height="360">
+<rect x="41.53846153846154" y="41.53846153846154" width="230.76923076923077" height="230.76923076923077" fill="#fbfcfe" stroke="#9aa7c2" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="156.9230769230769" cy="175.3846153846154" r="27.7" fill="#1f4fd6" fill-opacity="0.22" stroke="#1f4fd6" stroke-width="2.5"/><circle cx="156.9230769230769" cy="145.38461538461536" r="23.1" fill="#d4453b" fill-opacity="0.22" stroke="#d4453b" stroke-width="2.5"/><circle cx="240" cy="156.9230769230769" r="18.5" fill="#d4453b" fill-opacity="0.22" stroke="#d4453b" stroke-width="2.5"/><polyline points="87.7,87.7 226.2,226.2 226.2,87.7 87.7,226.2 90.0,228.5 133.8,318.5" fill="none" stroke="#1b2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="87.69230769230768" cy="87.69230769230768" r="5" fill="#1b2440"/><circle cx="226.15384615384616" cy="226.15384615384616" r="5" fill="#1b2440"/><circle cx="226.15384615384616" cy="87.69230769230768" r="5" fill="#1b2440"/><circle cx="87.69230769230768" cy="226.15384615384616" r="5" fill="#1b2440"/><circle cx="90" cy="228.46153846153848" r="5" fill="#1b2440"/><circle cx="133.84615384615384" cy="318.46153846153845" r="5" fill="#1b2440"/></svg></div>
+  <div class="arrow">➜</div>
+  <div class="map"><div class="mt">보정 후: Unreal이 바로 생성 가능</div><svg width="360" height="360">
+<rect x="41.53846153846154" y="41.53846153846154" width="230.76923076923077" height="230.76923076923077" fill="#fbfcfe" stroke="#9aa7c2" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="87.69230769230768" cy="87.69230769230768" r="11.5" fill="#1f8a4c" fill-opacity="0.22" stroke="#1f8a4c" stroke-width="2.5"/><circle cx="156.9230769230769" cy="138.23076923076923" r="23.1" fill="#d4453b" fill-opacity="0.22" stroke="#d4453b" stroke-width="2.5"/><circle cx="240" cy="156.9230769230769" r="18.5" fill="#d4453b" fill-opacity="0.22" stroke="#d4453b" stroke-width="2.5"/><circle cx="133.84615384615384" cy="265.38461538461536" r="27.7" fill="#1f4fd6" fill-opacity="0.22" stroke="#1f4fd6" stroke-width="2.5"/><polyline points="87.7,87.7 226.2,87.7 226.2,226.2 87.7,226.2 133.8,265.4" fill="none" stroke="#1b2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="87.69230769230768" cy="87.69230769230768" r="5" fill="#1b2440"/><circle cx="226.15384615384616" cy="87.69230769230768" r="5" fill="#1b2440"/><circle cx="226.15384615384616" cy="226.15384615384616" r="5" fill="#1b2440"/><circle cx="87.69230769230768" cy="226.15384615384616" r="5" fill="#1b2440"/><circle cx="133.84615384615384" cy="265.38461538461536" r="5" fill="#1b2440"/></svg></div>
+  <div class="side">
+    <div class="box"><h4>이 예시에서 고친 것</h4><ul>
+      <li>테마 <code>volcano</code> → 밀도로 추정해 <b>forest</b></li>
+      <li>밀도 합 2.65 → 범위 제한 후 <b>1.8</b>로 비율 축소</li>
+      <li>길 폭 3,000 → <b>1,500cm</b> · 맵 밖 점 이동 · 중복점 병합 · <b>2-opt로 교차 해소</b></li>
+      <li>spawn 추가 · goal을 경로 끝으로 · 길에서 먼 전투 구역을 경로 쪽으로 이동</li></ul></div>
+    <div class="box soft"><h4>검증 결과</h4><ul>
+      <li>자동 테스트 <b>117건 전체 통과</b></li>
+      <li>무작위 입력 2,000건: 모든 응답이 규칙과 Unreal 파서 통과</li>
+      <li>손상 입력 18,000건: 48건만 0.02 이하 겹침 잔존</li></ul></div>
+  </div>
+</div>
+<div class="legend"><span style="color:#1f8a4c">● spawn</span><span style="color:#d4453b">● combat</span><span style="color:#1f4fd6">● goal</span><span>— 주 경로</span><span>┅ 맵 경계</span></div></div></body></html>
